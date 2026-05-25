@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheese Up Pizza</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0a0a; }
+::-webkit-scrollbar { display: none; }
+.slide-up { animation: slideUp 0.4s ease forwards; }
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.pulse { animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.cat-btn { transition: all 0.2s ease; }
+.cat-btn:hover { transform: translateY(-2px); }
+.item-card { transition: all 0.2s ease; }
+.item-card:hover { transform: translateY(-3px); }
+.tab-btn { transition: all 0.2s; }
+.tab-btn:active { transform: scale(0.93); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState } = React;
+
+const menuData = {
+  burgers: {
+    label: "Burgers", emoji: "🍔", color: "#FF4444",
+    items: [
+      { name: "Lava Burger", price: 750 },
+      { name: "Smoky Mushroom", price: 650 },
+      { name: "Smoky House", price: 650 },
+      { name: "Double Cheese", price: 650 },
+      { name: "Double Decker", price: 600 },
+      { name: "Pizza Burger", price: 600 },
+      { name: "Fillet Burger", price: 400 },
+      { name: "Jumbo Zinger", price: 400 },
+      { name: "Patty Burger", price: 380 },
+      { name: "Kabab Dose", price: 410 },
+      { name: "Monster Fillet", price: 680 },
+      { name: "Spin Roll", price: 600 },
+    ]
+  },
+  pizza: {
+    label: "Pizza", emoji: "🍕", color: "#FF6B35",
+    items: [
+      { name: "Square Pizza", price: 1500 },
+      { name: "Train Pizza (1 Meter)", price: 4500 },
+      { name: "Deep Pan Pizza 8\"", price: 1560 },
+      { name: "Deep Pan Pizza 10\"", price: 1950 },
+      { name: "Afghani Paratha", price: 650 },
+      { name: "Cheese Stick (2pcs)", price: 300 },
+    ]
+  },
+  iceCream: {
+    label: "Ice Cream", emoji: "🍦", color: "#FF6B9D",
+    items: [
+      { name: "2 Scoop Ice Cream", price: 200 },
+      { name: "3 Scoop Ice Cream", price: 280 },
+      { name: "4 Scoop Ice Cream", price: 350 },
+      { name: "Ice Cream Shake", price: 480 },
+      { name: "Dry Nuts Ice Cream", price: 550 },
+      { name: "Cheese Up Special", price: 550 },
+    ]
+  },
+  specialShakes:
